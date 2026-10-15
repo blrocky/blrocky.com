@@ -2,6 +2,14 @@
 
 This file records concrete project changes made during assisted work. Each entry should include the date, files touched, what changed, and why.
 
+## 2026-10-15
+
+### Hide expired and archived marquee cards
+- Files touched: `index.html` and this log.
+- Added an explicit `.show-card[hidden]` display rule. Event loaders already hide cards when no published, non-expired event is found, but authored grid display overrode the browser's default hidden styling, leaving empty marquee artwork visible.
+- Verified with a local headless Chrome render: expired Curran and Delta cards are hidden while the upcoming Phoenix event remains visible.
+- Reason: Remove empty venue marquees after their event expires or is archived.
+
 ## 2026-09-18
 
 ### Event archive workflow
