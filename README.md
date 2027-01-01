@@ -1,6 +1,6 @@
-# BL Rocky
+# Blrocky
 
-BL Rocky is the website for the Barely Legal Rocky Horror shadow cast. The public site presents upcoming events, venue-specific marquee designs, promotions, cast information, and audience details in a responsive static homepage.
+[Blrocky](https://blrocky.com/) is a Rocky Horror shadow cast in the San Francisco Bay Area. Find upcoming shows, tickets, venue details, and information about joining the cast on our website.
 
 The public deployment is intentionally limited to the static site and its public assets:
 
