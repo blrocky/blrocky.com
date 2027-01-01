@@ -884,7 +884,9 @@
     .uc-marquee-stage[data-uc-marquee-preset="valentines"] {
       --party-color: #d81755;
       --party-glow: #ff6b9a;
-      margin-top: 13.1%;
+      margin-top: clamp(5rem, 22vw, 16rem);
+      max-width: 100%;
+      box-sizing: border-box;
       animation: ucMarqueeFloat 6.8s ease-in-out infinite;
     }
 
@@ -3872,6 +3874,77 @@
     .directions-options a { padding: .75rem; color: white; background: #352333; text-align: left; border-radius: .25rem; }
     .directions-options a:focus-visible { outline: 2px solid #ffe14b; }
     .directions-remember { font: .9rem system-ui; }
+    /* Valentine copy uses one bounded panel with four independently fitted rows. */
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"] #uc-theatre-marquee-copy {
+      left: 10.2%;
+      top: 59.4%;
+      width: 38%;
+      height: 37%;
+      min-height: 0;
+      box-sizing: border-box;
+      padding: 1% 2% 1% 1%;
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      align-content: stretch;
+      align-items: center;
+      justify-items: start;
+      gap: 0;
+      overflow: hidden;
+      transform: perspective(95cqw) rotateY(-12deg) rotateZ(-10deg) skewX(-1deg);
+      transform-origin: left top;
+    }
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"] #uc-theatre-marquee-copy > [data-event-field] {
+      position: relative;
+      display: block;
+      box-sizing: border-box;
+      width: max-content;
+      max-width: none;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      grid-row: auto;
+      grid-column: 1;
+      align-self: center;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: visible;
+      transform-origin: left center;
+      transform: rotateZ(var(--line-angle, 0deg)) scaleX(var(--line-fit, 1));
+    }
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"] #uc-theatre-marquee-copy .char {
+      transform: none;
+    }
+    body.mobile-display .uc-marquee-stage[data-uc-marquee-preset="valentines"] #uc-theatre-marquee-copy {
+      left: 10.2%;
+      top: 59.4%;
+      width: 38%;
+      height: 37%;
+      min-height: 0;
+      padding: 1% 2% 1% 1%;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      align-content: stretch;
+      align-items: center;
+      justify-items: start;
+      gap: 0;
+      transform: perspective(95cqw) rotateY(-12deg) rotateZ(-10deg) skewX(-1deg);
+    }
+    body.mobile-display .uc-marquee-stage[data-uc-marquee-preset="valentines"] #uc-theatre-marquee-copy > [data-event-field] {
+      display: block;
+      width: max-content;
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      grid-row: auto;
+      grid-column: 1;
+      align-self: center;
+      font-size: clamp(.38rem, 4.9cqw, 1.85rem) !important;
+      line-height: 1;
+      transform: rotateZ(var(--line-angle, 0deg)) scaleX(var(--line-fit, 1));
+    }
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"] + #uc-theatre-mobile-copy {
+      display: none;
+    }
   </style>
 </head>
 <body class="is-intro-running">
@@ -6531,6 +6604,16 @@
       };
 
       const fitLines = () => {
+        if (copyBlock.closest('[data-uc-marquee-preset="valentines"]')) {
+          if (!copyBlock.clientWidth || !copyBlock.clientHeight) return;
+          const laneWidth = copyBlock.clientWidth * .94;
+          copyLines.forEach((line) => {
+            line.style.setProperty("--line-fit", "1");
+            const naturalWidth = line.scrollWidth || line.getBoundingClientRect().width;
+            line.style.setProperty("--line-fit", Math.min(1, laneWidth / Math.max(1, naturalWidth)).toFixed(4));
+          });
+          return;
+        }
         copyLines.forEach((line) => {
           line.style.setProperty("--line-fit", "1");
           const isMobileUcHeadline = document.body.classList.contains("mobile-display")
