@@ -660,6 +660,19 @@
       box-shadow: 0 18px 44px #0008, 0 0 32px #ff315a22;
     }
 
+    .generic-event-card[data-flyer-layout] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .generic-event-card[data-flyer-layout] .generic-event-flyer img {
+      max-height: none;
+      height: auto;
+    }
+
+    .generic-event-card[data-flyer-layout] .show-actions {
+      justify-content: center;
+    }
+
     .generic-event-card.no-flyer {
       grid-template-columns: 1fr;
     }
@@ -760,6 +773,8 @@
     .uc-marquee-stage .party-window,
     .uc-marquee-stage .party-window::before,
     .uc-marquee-stage .party-window::after,
+    .uc-marquee-stage .vday-window-rig,
+    .uc-marquee-stage .vday-heart-field,
     .uc-marquee-stage .marquee-copy,
     .uc-marquee-stage .venue-website-link,
     .uc-marquee-stage .venue-directions-link {
@@ -852,6 +867,201 @@
 
     .uc-marquee-stage .color-overlay.is-active {
       opacity: 1;
+    }
+
+    /* Halloween keeps the original rainbow marquee treatment. */
+    .uc-marquee-stage[data-uc-marquee-preset="halloween"] {
+      --party-color: #e7354f;
+      --party-glow: #ff405e;
+      animation: ucRainbowUnison 12s linear infinite, ucMarqueeFloat 6.8s ease-in-out infinite;
+    }
+
+    .uc-marquee-stage[data-uc-marquee-preset="halloween"] .color-wash {
+      animation: ucColorWash 12s linear infinite;
+    }
+
+    /* Valentine's keeps the marquee floating but cycles only its pink/red rays. */
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"] {
+      --party-color: #d81755;
+      --party-glow: #ff6b9a;
+      margin-top: 13.1%;
+      animation: ucMarqueeFloat 6.8s ease-in-out infinite;
+    }
+
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"]::before {
+      background:
+        repeating-conic-gradient(from -22.5deg at 50% 86%,
+          transparent 0deg 1.35deg,
+          color-mix(in srgb, #ed174c, transparent 24%) 1.65deg 2.5deg,
+          color-mix(in srgb, #ff9dbb, transparent 18%) 2.5deg 3.35deg,
+          transparent 3.85deg 5.625deg);
+      animation: ucSearchlightSweep 8.5s ease-in-out infinite, ucValentineRayFade 5.8s ease-in-out infinite;
+    }
+
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"]::after {
+      background:
+        radial-gradient(ellipse at 44% 56%, color-mix(in srgb, #ed174c, transparent 54%) 0 16%, color-mix(in srgb, #ff8eae, transparent 42%) 18% 28%, transparent 54%);
+      animation: ucValentineHaloBreath 5.2s ease-in-out infinite;
+    }
+
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"] .color-wash {
+      background-color: #ed174c;
+      animation: ucVdayBackgroundFade 12s ease-in-out infinite;
+    }
+
+    .uc-marquee-stage[data-uc-marquee-preset="valentines"] .party-window {
+      display: none;
+    }
+
+    .uc-marquee-stage .vday-window-rig {
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .uc-marquee-stage .vday-pane {
+      position: absolute;
+      overflow: hidden;
+      opacity: 0;
+      transition: none;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-mode: alpha;
+      mask-mode: alpha;
+    }
+
+    .uc-marquee-stage .vday-pane.lower-left {
+      left: 22.30%;
+      top: 37.58%;
+      width: 10.85%;
+      height: 13.08%;
+      -webkit-mask-image: url("./assets/marquees/uc/vday/lower-left-aperture-mask.png");
+      mask-image: url("./assets/marquees/uc/vday/lower-left-aperture-mask.png");
+    }
+
+    .uc-marquee-stage .vday-pane.lower-mid {
+      left: 36.55%;
+      top: 39.17%;
+      width: 10.55%;
+      height: 7.34%;
+      -webkit-mask-image: url("./assets/marquees/uc/vday/lower-mid-aperture-mask.png");
+      mask-image: url("./assets/marquees/uc/vday/lower-mid-aperture-mask.png");
+    }
+
+    .uc-marquee-stage .vday-pane.is-visible {
+      opacity: 1;
+    }
+
+    .uc-marquee-stage .vday-pane img {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0;
+      filter: none;
+      will-change: transform, opacity;
+    }
+
+    .uc-marquee-stage .vday-pane .vday-echo-red {
+      z-index: 1;
+      opacity: .64;
+      filter: drop-shadow(0 0 .42cqw #ed174c);
+      animation: ucVdayEchoRed 1.32s ease-in-out infinite alternate;
+    }
+
+    .uc-marquee-stage .vday-pane .vday-echo-rose {
+      z-index: 2;
+      opacity: .7;
+      filter: drop-shadow(0 0 .48cqw #ff72a1);
+      animation: ucVdayEchoRose 1.67s ease-in-out infinite alternate-reverse;
+    }
+
+    .uc-marquee-stage .vday-pane .vday-silhouette {
+      z-index: 3;
+      opacity: .98;
+      filter: brightness(0) invert(1) drop-shadow(0 0 .3cqw #fff4f8) drop-shadow(0 0 .65cqw #ff75a3);
+    }
+
+    .uc-marquee-stage .vday-pane.is-bump {
+      animation: ucVdayPaneSnap 160ms steps(2, end) 1;
+    }
+
+    .uc-marquee-stage .vday-heart-field {
+      inset: 0;
+      z-index: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .uc-marquee-stage .vday-heart {
+      position: absolute;
+      width: clamp(14px, 2.8cqw, 26px);
+      aspect-ratio: 1;
+      opacity: 1;
+      transition: left 330ms cubic-bezier(.22,.72,.25,1), top 330ms cubic-bezier(.22,.72,.25,1), opacity 220ms ease;
+      transition-delay: var(--step-delay, 0ms);
+    }
+
+    .uc-marquee-stage .vday-heart[data-side="right"] {
+      width: clamp(10px, 1.95cqw, 18px);
+      opacity: .84;
+    }
+
+    .uc-marquee-stage .vday-heart.is-entering {
+      animation: ucVdayHeartEnter 190ms ease-out both;
+    }
+
+    .uc-marquee-stage .vday-heart svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      animation: ucVdayHeartSwingLeft 1.55s cubic-bezier(.42,0,.58,1) infinite;
+      animation-delay: var(--heart-beat-delay, 0s);
+      transform-origin: 50% 57%;
+    }
+
+    .uc-marquee-stage .vday-heart[data-side="right"] svg {
+      animation-name: ucVdayHeartSwingRight;
+    }
+
+    .uc-marquee-stage .vday-heart path {
+      fill: none;
+      stroke-width: clamp(2px, .34cqw, 4px);
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .uc-marquee-stage .vday-heart .heart-echo-red {
+      stroke: #ed174c;
+      opacity: .75;
+      transform: translate(-2px, 1px);
+    }
+
+    .uc-marquee-stage .vday-heart .heart-echo-rose {
+      stroke: #ff8eb2;
+      opacity: .76;
+      transform: translate(2px, -1px);
+    }
+
+    .uc-marquee-stage .vday-heart .heart-main {
+      stroke: #ff8eb2;
+      animation: ucVdayHeartColor 12s ease-in-out infinite;
+      animation-delay: var(--heart-color-delay, 0s);
+      filter: drop-shadow(0 0 .24rem currentColor);
+    }
+
+    .uc-marquee-stage.viewport-animation-paused .vday-pane img,
+    .uc-marquee-stage.viewport-animation-paused .vday-heart,
+    .uc-marquee-stage.viewport-animation-paused .vday-heart svg,
+    .uc-marquee-stage.viewport-animation-paused .vday-heart .heart-main {
+      animation-play-state: paused !important;
     }
 
     .uc-marquee-stage .marquee-copy {
@@ -3038,6 +3248,50 @@
       98%, 100% { background-color: #e7354f; }
     }
 
+    @keyframes ucVdayBackgroundFade {
+      0%, 100% { background-color: #ed174c; }
+      50% { background-color: #ff78a4; }
+    }
+
+    @keyframes ucVdayHeartColor {
+      0%, 100% { stroke: #ff8eb2; }
+      50% { stroke: #ed174c; }
+    }
+
+    @keyframes ucVdayEchoRed {
+      from { transform: translate(-.32cqw, .08cqw) rotate(-.45deg) scale(1.025); }
+      to { transform: translate(-.62cqw, .16cqw) rotate(-.8deg) scale(1.045); }
+    }
+
+    @keyframes ucVdayEchoRose {
+      from { transform: translate(.34cqw, -.06cqw) rotate(.4deg) scale(1.02); }
+      to { transform: translate(.68cqw, -.13cqw) rotate(.75deg) scale(1.04); }
+    }
+
+    @keyframes ucVdayPaneSnap {
+      from { transform: translateY(4%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes ucVdayHeartSwingLeft {
+      0%, 100% { transform: translate(0, 1px) rotate(-5deg) scale(.94); }
+      25% { transform: translate(5px, -4px) rotate(10deg) scale(1.09); }
+      52% { transform: translate(0, 1px) rotate(-4deg) scale(.97); }
+      78% { transform: translate(-4px, -2px) rotate(-9deg) scale(1.05); }
+    }
+
+    @keyframes ucVdayHeartSwingRight {
+      0%, 100% { transform: translate(0, 1px) rotate(5deg) scale(.94); }
+      25% { transform: translate(-5px, -4px) rotate(-10deg) scale(1.09); }
+      52% { transform: translate(0, 1px) rotate(4deg) scale(.97); }
+      78% { transform: translate(4px, -2px) rotate(9deg) scale(1.05); }
+    }
+
+    @keyframes ucVdayHeartEnter {
+      from { opacity: 0; transform: scale(.5) rotate(-18deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
     @keyframes ucSolidDancePulse {
       0%, 100% { filter: saturate(1.08) brightness(.82) contrast(1.02); }
       33% { filter: saturate(1.18) brightness(.98) contrast(1.06); }
@@ -3096,6 +3350,16 @@
     @keyframes ucHaloBreath {
       0%, 100% { transform: scale(.96); opacity: .42; }
       46% { transform: scale(1.05); opacity: .7; }
+    }
+
+    @keyframes ucValentineRayFade {
+      0%, 100% { opacity: .32; filter: blur(.72cqw) saturate(1.08) brightness(.88); }
+      50% { opacity: .72; filter: blur(.48cqw) saturate(1.42) brightness(1.16); }
+    }
+
+    @keyframes ucValentineHaloBreath {
+      0%, 100% { transform: scale(.94); opacity: .34; }
+      50% { transform: scale(1.06); opacity: .68; }
     }
 
     @keyframes phoenixLogoSway {
@@ -3674,7 +3938,7 @@
 
           <div id="shows-list" class="show-list">
             <article id="featured-show-card" class="show-card featured custom-venue-card">
-              <div class="uc-marquee-stage" aria-label="UC Theatre event marquee">
+              <div class="uc-marquee-stage" data-uc-marquee-preset="halloween" aria-label="UC Theatre event marquee">
                 <img data-defer-src="./assets/marquees/uc/uc_marquee.png" alt="UC Theatre marquee">
                 <div class="color-wash" aria-hidden="true"></div>
                 <img class="color-overlay is-active" data-defer-src="./assets/marquees/uc/uc_marquee_overlay_red.png" alt="" aria-hidden="true">
@@ -3685,6 +3949,19 @@
                 <img class="color-overlay" data-defer-src="./assets/marquees/uc/uc_marquee_overlay_blue.png" alt="" aria-hidden="true">
                 <img class="color-overlay" data-defer-src="./assets/marquees/uc/uc_marquee_overlay_magenta.png" alt="" aria-hidden="true">
                 <div class="party-window" aria-hidden="true"></div>
+                <div class="vday-window-rig" aria-hidden="true">
+                  <div class="vday-pane lower-left" data-vday-pane="0">
+                    <img class="vday-echo-red" data-vday-color="red" alt="">
+                    <img class="vday-echo-rose" data-vday-color="rose" alt="">
+                    <img class="vday-silhouette" data-vday-color="base" alt="">
+                  </div>
+                  <div class="vday-pane lower-mid" data-vday-pane="1">
+                    <img class="vday-echo-red" data-vday-color="red" alt="">
+                    <img class="vday-echo-rose" data-vday-color="rose" alt="">
+                    <img class="vday-silhouette" data-vday-color="base" alt="">
+                  </div>
+                </div>
+                <div class="vday-heart-field" aria-hidden="true"></div>
                 <div id="uc-theatre-marquee-copy" class="marquee-copy" data-venue-id="uc-theatre" data-card-style="uc-marquee" aria-label="UC Theatre event listing">
                   <h2 id="uc-theatre-marquee-line-1" data-event-field="marqueeLine1"></h2>
                   <h2 id="uc-theatre-marquee-line-2" data-event-field="marqueeLine2"></h2>
@@ -4199,6 +4476,9 @@
     const introSkipText = document.querySelector("#intro-skip-text");
     const introSkipAnimationOffZone = document.querySelector("#intro-skip-animation-off-zone");
     const siteLogo = document.querySelector("#site-logo");
+    const ucMarqueeStage = document.querySelector(".uc-marquee-stage");
+    const vdayWindowPanes = Array.from(document.querySelectorAll(".uc-marquee-stage .vday-pane"));
+    const vdayHeartField = document.querySelector(".uc-marquee-stage .vday-heart-field");
     const animationButton = document.querySelector("#toggle-animation-button");
     const animationButtonLabel = document.querySelector("#knife-switch-label");
     const knifeSwitchImage = document.querySelector("#knife-switch-image");
@@ -4240,6 +4520,15 @@
     let introFinished = false;
     let marqueeColorTimer = null;
     let marqueeColorIndex = 0;
+    let vdayAnimationTimer = null;
+    let vdayHeartTimer = null;
+    let vdayElapsedMs = 0;
+    let vdayResumeAt = 0;
+    let vdayLastPreset = "";
+    let vdayLastCycle = -1;
+    let vdayLastSlot = -1;
+    let vdayHeartSequenceId = 0;
+    let vdayVineHearts = [];
     let viewportObserverSupported = "IntersectionObserver" in window;
     let coffinManualFrame = "";
     let siteSettings = {};
@@ -4819,11 +5108,177 @@
       const ucStage = document.querySelector(".uc-marquee-stage");
       window.clearInterval(marqueeColorTimer);
       if (!overlays.length) return;
+      if (ucStage?.dataset.ucMarqueePreset === "valentines") {
+        setMarqueeOverlay(0);
+        return;
+      }
       setMarqueeOverlay(marqueeColorIndex);
       if (animationDisabled || !isViewportStageActive(ucStage)) return;
       marqueeColorTimer = window.setInterval(() => {
         setMarqueeOverlay(marqueeColorIndex + 1);
       }, 1715);
+    };
+
+    const syncVdayMarqueeAnimation = () => {
+      const isValentines = ucMarqueeStage?.dataset.ucMarqueePreset === "valentines";
+      const stopVdayTimers = () => {
+        if (vdayAnimationTimer !== null) {
+          vdayElapsedMs += performance.now() - vdayResumeAt;
+          window.clearInterval(vdayAnimationTimer);
+          vdayAnimationTimer = null;
+        }
+        if (vdayHeartTimer !== null) {
+          window.clearInterval(vdayHeartTimer);
+          vdayHeartTimer = null;
+        }
+      };
+      const clearVdayWindowLayers = () => {
+        vdayWindowPanes.forEach((pane) => pane.classList.remove("is-visible", "is-bump"));
+      };
+      const clearVdayHearts = () => {
+        vdayHeartField?.replaceChildren();
+        vdayVineHearts = [];
+        vdayHeartSequenceId = 0;
+      };
+      const clearVdayLayers = () => {
+        clearVdayWindowLayers();
+        clearVdayHearts();
+      };
+
+      if (ucMarqueeStage && ucMarqueeStage.dataset.ucMarqueePreset !== vdayLastPreset) {
+        stopVdayTimers();
+        vdayLastPreset = ucMarqueeStage.dataset.ucMarqueePreset || "";
+        vdayElapsedMs = 0;
+        vdayLastCycle = -1;
+        vdayLastSlot = -1;
+        clearVdayLayers();
+      }
+
+      if (!isValentines || !vdayWindowPanes.length || !vdayHeartField) {
+        stopVdayTimers();
+        clearVdayLayers();
+        return;
+      }
+
+      if (animationDisabled || !isViewportStageActive(ucMarqueeStage)) {
+        stopVdayTimers();
+        return;
+      }
+
+      const frameIds = ["02", "03", "04", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "21", "22", "23", "24"];
+      const sequence = [[0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 2], [0, 1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [4, 5, 6, 7]];
+      const vinePath = {
+        left: [{ x: 10, y: 14 }, { x: 17, y: 6 }, { x: 11, y: -2 }, { x: 5, y: -10 }, { x: 12, y: -18 }],
+        right: [{ x: 90, y: 24 }, { x: 83, y: 16 }, { x: 89, y: 8 }, { x: 95, y: 0 }, { x: 88, y: -8 }]
+      };
+      while (sequence.length < 18) {
+        const previous = sequence[sequence.length - 1];
+        sequence.push(previous.map((value) => Math.min(frameIds.length - 1, value + 1)));
+      }
+
+      const renderSlot = (slot) => {
+        sequence[slot].slice(0, 2).forEach((frameIndex, paneIndex) => {
+          const pane = vdayWindowPanes[paneIndex];
+          if (!pane) return;
+          const frame = frameIds[frameIndex];
+          pane.querySelectorAll("img[data-vday-color]").forEach((image) => {
+            const url = `./assets/marquees/uc/vday/eddie-frames/${image.dataset.vdayColor}/${frame}.png`;
+            if (image.dataset.loadedVdayFrame !== `${image.dataset.vdayColor}-${frame}`) {
+              image.src = url;
+              image.dataset.loadedVdayFrame = `${image.dataset.vdayColor}-${frame}`;
+            }
+          });
+          pane.classList.add("is-visible", "is-bump");
+          window.setTimeout(() => pane.classList.remove("is-bump"), 180);
+        });
+      };
+
+      const placeVdayHeart = (heart) => {
+        const point = vinePath[heart.side][heart.slot];
+        heart.node.dataset.slot = String(heart.slot);
+        heart.node.style.left = `${point.x}%`;
+        heart.node.style.top = `${point.y}%`;
+        heart.node.style.setProperty("--step-delay", `${Math.max(0, heart.slot - 1) * 18}ms`);
+      };
+
+      const createVdayHeart = (side, slot, entering = false) => {
+        const node = document.createElement("span");
+        node.className = `vday-heart${entering ? " is-entering" : ""}`;
+        node.dataset.side = side;
+        node.dataset.slot = String(slot);
+        const heartIndex = vdayHeartSequenceId++;
+        node.style.setProperty("--heart-beat-delay", `${-(heartIndex % 5) * 0.13}s`);
+        node.style.setProperty("--heart-color-delay", `${-((heartIndex % 7) * 0.7)}s`);
+        const heartPath = "M50 86 C42 78 12 57 12 34 C12 14 37 6 50 25 C63 6 88 14 88 34 C88 57 58 78 50 86 Z";
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 100 100");
+        svg.setAttribute("aria-hidden", "true");
+        ["heart-echo-red", "heart-echo-rose", "heart-main"].forEach((className) => {
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("class", className);
+          path.setAttribute("d", heartPath);
+          svg.append(path);
+        });
+        node.append(svg);
+        vdayHeartField.append(node);
+        return { id: heartIndex, node, side, slot };
+      };
+
+      const startVdayVines = () => {
+        vdayVineHearts = [createVdayHeart("left", 0, true), createVdayHeart("right", 0, true)];
+        vdayVineHearts.forEach(placeVdayHeart);
+      };
+
+      const stepVdayVines = () => {
+        const moving = [];
+        vdayVineHearts.forEach((heart) => {
+          heart.slot += 1;
+          if (heart.slot < 5) {
+            moving.push(heart);
+          } else {
+            heart.node.remove();
+          }
+        });
+        moving.push(createVdayHeart("left", 0, true), createVdayHeart("right", 0, true));
+        vdayVineHearts = moving;
+        vdayVineHearts.forEach(placeVdayHeart);
+      };
+
+      const render = () => {
+        if (vdayAnimationTimer === null) return;
+        const elapsed = vdayElapsedMs + performance.now() - vdayResumeAt;
+        const cycleNumber = Math.floor(elapsed / 23000);
+        const cycleTime = elapsed % 23000;
+        if (cycleNumber !== vdayLastCycle) {
+          vdayLastCycle = cycleNumber;
+          vdayLastSlot = -1;
+          clearVdayWindowLayers();
+        }
+
+        if (cycleTime < 5000) {
+          clearVdayWindowLayers();
+          return;
+        }
+
+        const activeTime = cycleTime - 5000;
+        const slot = Math.min(17, Math.floor(activeTime / 1000));
+        if (slot !== vdayLastSlot) {
+          vdayLastSlot = slot;
+          renderSlot(slot);
+        }
+      };
+
+      if (vdayAnimationTimer === null) {
+        vdayResumeAt = performance.now();
+        vdayAnimationTimer = window.setInterval(render, 120);
+        render();
+      }
+      if (vdayHeartTimer === null) {
+        if (!vdayVineHearts.length) {
+          startVdayVines();
+        }
+        vdayHeartTimer = window.setInterval(stepVdayVines, 420);
+      }
     };
 
     const ensureVideoSources = (video) => {
@@ -4894,6 +5349,7 @@
       }
       playStateSignVideos();
       startMarqueeOverlayCycle();
+      syncVdayMarqueeAnimation();
       updateCoffinFromScroll();
     };
 
@@ -6101,6 +6557,12 @@
       const applyEvent = (event, venues) => {
         setShowCardVisible("#featured-show-card", Boolean(event));
         if (!event) return;
+        const ucStage = document.querySelector(".uc-marquee-stage");
+        if (ucStage) {
+          ucStage.dataset.ucMarqueePreset = event.ucMarqueePreset === "valentines" ? "valentines" : "halloween";
+          startMarqueeOverlayCycle();
+          syncVdayMarqueeAnimation();
+        }
         copyBlock.style.color = event.marqueeTextColor || "";
         copyBlock.style.fontFamily = event.marqueeFontFamily || "";
         const venue = Array.isArray(venues) ? venues.find((item) => item.id === event.venueId) : null;
@@ -6929,6 +7391,7 @@
         article.dataset.locationAddress = [event.locationStreet, event.locationCity, event.locationZip, event.locationAddress].filter(Boolean).join(", ");
         article.dataset.locationQuery = event.locationMapsQuery || article.dataset.locationAddress || article.dataset.locationName;
         if (hasFlyer) {
+          if (["top", "bottom"].includes(event.flyerLayout)) article.dataset.flyerLayout = event.flyerLayout;
           const hasRegions = Array.isArray(event.flyerClickRegions) && event.flyerClickRegions.some((region) => region?.url && region?.widthPct && region?.heightPct);
           const flyer = document.createElement(primaryTicketUrl(event) !== "#" && !hasRegions ? "a" : "div");
           flyer.className = "generic-event-flyer";
@@ -6973,6 +7436,8 @@
           ticket.className = "button";
           ticket.href = primaryTicketUrl(event);
           ticket.textContent = "Tickets";
+          applyTextStyle(ticket, event.ticketButtonStyle);
+          if (event.ticketButtonStyle?.bold === false) ticket.style.fontWeight = "400";
           actions.append(ticket);
         }
         if (event.showCalendarButton !== false) {
@@ -6981,10 +7446,13 @@
           calendar.href = taggedLinkHref("calendar-link", event, null);
           configureCalendarAnchor(calendar, event, null);
           calendar.textContent = "Add to calendar";
+          applyTextStyle(calendar, event.calendarButtonStyle);
+          if (event.calendarButtonStyle?.bold === false) calendar.style.fontWeight = "400";
           actions.append(calendar);
         }
         if (actions.children.length) copy.append(actions);
-        article.append(copy);
+        if (article.dataset.flyerLayout === "bottom") article.prepend(copy);
+        else article.append(copy);
         return article;
       };
 
